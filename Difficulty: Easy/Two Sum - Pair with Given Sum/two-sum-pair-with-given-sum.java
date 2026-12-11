@@ -1,16 +1,22 @@
+import java.util.HashMap;
+
 class Solution {
     boolean twoSum(int arr[], int target) {
         // code here
-        HashSet<Integer> h1 = new HashSet<Integer>();
+        HashMap<Integer,Integer> h1 = new HashMap<>();
         
         for(int i=0;i<arr.length;i++)
         {
-            int needed = target - arr[i];
-            if(h1.contains(needed))
+            int diff = target - arr[i];
+            
+            if(h1.containsKey(diff))
             {
                 return true;
             }
-            h1.add(arr[i]);
+            else
+            {
+                h1.put(arr[i],i);
+            }
         }
         return false;
     }
